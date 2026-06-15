@@ -28,3 +28,9 @@ Command: sed -En 's/^([0-9-]+) [0-9:]+ ([A-Z]+) ([A-Z]+).*/\1 \2 \3/p' firewall.
 Result: 2018-05-25 FORWARD TCP 2018-02-22 FORWARD UDP 2018-03-20 REJECT UDP 2018-11-08 REJECT TCP 2018-07-24 REJECT TCP
 
 Capture groups extract the date, action, and protocol fields, which are then rebuilt into a new string using the backreferences \1, \2, and \3. The head -5 command limits the output to the first five rows.
+Task 6
+Command: grep -Ec ' ACCEPT TCP .* 80 [0-9]+$' firewall.log
+
+Result: 93
+
+The regex filters lines with the "ACCEPT" action and "TCP" protocol. It uses .* to skip middle fields, matches destination port "80", and ensures the line ends with a numeric size field via [0-9]+$. The -Ec flags count the total results.
