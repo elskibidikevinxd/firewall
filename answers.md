@@ -22,3 +22,9 @@ Command: grep -Ec '[0-9]{7}$' firewall.log
 Result: 2343
 
 The [0-9]{7} expression matches exactly seven consecutive digits, while the $ anchor ensures they appear at the very end of the line, isolating the size field. The -Ec flags count these matches.
+Task 5
+Command: sed -En 's/^([0-9-]+) [0-9:]+ ([A-Z]+) ([A-Z]+).*/\1 \2 \3/p' firewall.log | head -5
+
+Result: 2018-05-25 FORWARD TCP 2018-02-22 FORWARD UDP 2018-03-20 REJECT UDP 2018-11-08 REJECT TCP 2018-07-24 REJECT TCP
+
+Capture groups extract the date, action, and protocol fields, which are then rebuilt into a new string using the backreferences \1, \2, and \3. The head -5 command limits the output to the first five rows.
