@@ -46,3 +46,8 @@ Command: grep -Ec '^[0-9-]+ 0[0-2]:' firewall.log
 Result: 13138
 
 The regex uses ^ to anchor the match at the start of the line, matches the date field, and uses 0[0-2]: to isolate hours 00, 01, or 02. The -Ec flags then count all matching lines.
+
+Bonus
+Regex: ^[^ ]{1,}$
+
+The ^ and $ anchors ensure the pattern validates the entire line. The [^ ]{1,} expression matches one or more consecutive non-space characters, meaning any line with a space will fail the match.
