@@ -16,3 +16,9 @@ Command: grep -Ec ' 11.[0-9]+.' firewall.log
 Result: 33217
 
 The expression 11\. escapes the dot to match the literal "11." prefix in the source IP address instead of treating it as a regex wildcard. The -Ec flags then count all matching lines.
+Task 4
+Command: grep -Ec '[0-9]{7}$' firewall.log
+
+Result: 2343
+
+The [0-9]{7} expression matches exactly seven consecutive digits, while the $ anchor ensures they appear at the very end of the line, isolating the size field. The -Ec flags count these matches.
